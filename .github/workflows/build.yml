@@ -14,13 +14,24 @@ jobs:
       - name: Extract project
         run: |
           unzip personal_otc_scanner_source.zip -d source
-          cp -r source/otc_scanner/. .
+          cp -a source/otc_scanner/. .
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         run: gradle assembleDebug
